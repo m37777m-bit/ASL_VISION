@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local backend configuration
+.env
+.venv/
+__pycache__/
+!backend/.env.example
