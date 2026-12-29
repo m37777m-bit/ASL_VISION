@@ -44,6 +44,30 @@ Planned functionality:
 - Organize vocabulary by topic.
 - Save signs for
 
+# User Stories (MVP)
+
+## Homepage & accounts
+- As a new visitor, I want to see what the app does on the homepage so that I know if it's for me.
+  - Done when: the homepage explains the app and links to the dictionary and sign-up.
+- As a learner, I want to create an account so that my progress is saved.
+  - Done when: I can sign up with email and password and land on my dashboard.
+- As a learner, I want to log in and out so that my account stays private.
+  - Done when: logging out hides my dashboard, and logging back in shows it again.
+
+## Dictionary
+- As a learner, I want to search for a sign by word so that I can learn how to sign it.
+  - Done when: searching "hello" shows the HELLO video.
+- As a learner, I want to browse signs by topic so that I can study related words together.
+  - Done when: choosing "Greetings & courtesy" shows only those signs.
+- As a learner, I want to suggest a missing word so that the dictionary grows.
+  - Done when: my suggestion is saved in the database.
+
+## Practice
+- As a learner, I want to record myself signing so that I can check my form.
+  - Done when: I can record, replay, and delete a practice video.
+- As a learner, I want to watch my recording next to the demo so that I can spot differences.
+  - Done when: both videos play side by side.
+
 ## Backend setup on Windows
 
 From the repository root, run:
