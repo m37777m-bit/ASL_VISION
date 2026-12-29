@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import catSprite from "../assets/search-cat.png";
 import dogSprite from "../assets/search-dog.png";
+import dogHouse from "../assets/dog-house.svg";
 import "./Dictionary.css";
 
 const API = "http://localhost:8000";
@@ -364,6 +366,10 @@ export default function Dictionary() {
 
   return (
     <main className={`sign-library${request ? " sign-library--browsing" : ""}`}>
+      <Link className="home-link" to="/">
+        <img src={dogHouse} alt="" draggable="false" />
+        <span>Home</span>
+      </Link>
       <header className="library-hero">
         <h1>ASL Sign Library</h1>
         <div className="search-stage" data-pets-paused={petsPaused || typing}>

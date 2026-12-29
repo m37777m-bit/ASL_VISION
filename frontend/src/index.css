@@ -12,6 +12,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Nunito";
+  src: url("./assets/fonts/nunito.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
 :root {
   --ink: #163a25;
   --muted: #48614d;
@@ -22,7 +29,7 @@
   color: var(--ink);
   background: #f6f1df;
   color-scheme: light;
-  font: 1rem/1.55 system-ui, sans-serif;
+  font: 1rem/1.55 "Nunito", system-ui, sans-serif;
 }
 
 * {
