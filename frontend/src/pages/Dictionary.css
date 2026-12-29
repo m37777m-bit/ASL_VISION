@@ -22,6 +22,40 @@
   mask-image: radial-gradient(ellipse at center, transparent 47%, black 100%);
 }
 
+/* Pixel dog house, drawn to match the cat/dog sprites. */
+.home-link {
+  position: absolute;
+  z-index: 2;
+  top: clamp(.75rem, 2.5vw, 1.75rem);
+  left: clamp(.75rem, 2.5vw, 1.75rem);
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+  padding: .25rem .4rem;
+  border-radius: .5rem;
+  color: #143a23;
+  text-decoration: none;
+}
+
+.home-link img {
+  display: block;
+  width: clamp(2.75rem, 5vw, 3.75rem);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 #5a452433);
+  user-select: none;
+  transition: translate 150ms steps(2, end);
+}
+
+.home-link span {
+  font: 700 clamp(.8rem, 1.5vw, 1rem)/1 var(--pixel);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.home-link:is(:hover, :focus-visible) img {
+  translate: 0 -3px;
+}
+
 .library-hero {
   width: min(100%, 62rem);
   margin: 0 auto;
@@ -601,6 +635,10 @@
 
   .pet-motion {
     display: none;
+  }
+
+  .home-link:is(:hover, :focus-visible) img {
+    translate: none;
   }
 }
 

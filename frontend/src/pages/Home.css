@@ -1,8 +1,10 @@
 /* Visual recipes mirror Dictionary.css; prefixed `home-` so the pages stay independent. */
 
 .home {
+  --page-pad: clamp(1rem, 4vw, 3.75rem);
+
   min-height: 100svh;
-  padding: clamp(1rem, 4vw, 3.75rem);
+  padding: 0 0 var(--page-pad);
   display: grid;
   justify-items: center;
   align-content: start;
@@ -28,13 +30,31 @@
 }
 
 .home > * {
-  width: min(100%, 62rem);
+  width: min(100% - 2 * var(--page-pad), 62rem);
 }
 
-/* Hero */
+/* Hero: a full-width sage band with a pixel "grass" edge, so it reads as
+   separate from the sections below. */
 
-.home-hero {
-  padding-top: clamp(2rem, 8vw, 6rem);
+.home > .home-hero {
+  position: relative;
+  width: 100%;
+  padding: clamp(2.5rem, 8vw, 6rem) var(--page-pad) clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 4px solid var(--line);
+  background:
+    repeating-conic-gradient(#2d654014 0% 25%, transparent 0% 50%) 0 0 / 9.25rem 9.25rem,
+    linear-gradient(180deg, #bfd4ab, #d2e2c1);
+}
+
+.home-hero::after {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
+  content: "";
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 24px);
 }
 
 .home h1 {
