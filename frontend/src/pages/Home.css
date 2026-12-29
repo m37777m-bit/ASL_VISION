@@ -1,0 +1,350 @@
+/* Visual recipes mirror Dictionary.css; prefixed `home-` so the pages stay independent. */
+
+.home {
+  min-height: 100svh;
+  padding: clamp(1rem, 4vw, 3.75rem);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: clamp(3.5rem, 8vw, 6rem);
+  isolation: isolate;
+  position: relative;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 12% 5%, #c9d8bc 0%, transparent 58%),
+    radial-gradient(ellipse at 88% 96%, #f9efd8 0%, transparent 55%),
+    linear-gradient(125deg, #ecf1df, #f9f4e6 76%);
+}
+
+.home::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    repeating-conic-gradient(#37502712 0% 25%, transparent 0% 50%) 0 0 / 9.25rem 9.25rem;
+  mask-image: radial-gradient(ellipse at center, transparent 47%, black 100%);
+}
+
+.home > * {
+  width: min(100%, 62rem);
+}
+
+/* Hero */
+
+.home-hero {
+  padding-top: clamp(2rem, 8vw, 6rem);
+}
+
+.home h1 {
+  margin: 0;
+  color: #143a23;
+  font: 700 clamp(2rem, 6.5vw, 6.25rem)/1 var(--pixel);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.home-tagline {
+  max-width: 40rem;
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  text-wrap: balance;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Pets: same roaming recipe as the dictionary's search stage (Dictionary.css 40–236).
+   The cat walks the lane above the buttons, the dog the lane below. */
+
+.home-stage {
+  --pet-width: clamp(3rem, 8vw, 5.5rem);
+  --pet-height: clamp(2rem, 6vw, 3.75rem);
+
+  position: relative;
+  width: min(100%, 40rem);
+  margin: clamp(1rem, 3vw, 1.75rem) auto 0;
+  padding-block: calc(var(--pet-height) + .5rem) calc(var(--pet-height) + .75rem);
+}
+
+.home-pet {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  width: var(--pet-width);
+  height: var(--pet-height);
+  padding: 0;
+  border: 0;
+  border-radius: .5rem;
+  background: transparent;
+}
+
+.home-pet-step {
+  display: grid;
+  justify-items: center;
+  height: var(--pet-height);
+  animation: home-pet-step 430ms steps(2, end) infinite;
+  transform-origin: center bottom;
+}
+
+.home-pet img {
+  display: block;
+  max-width: 100%;
+  max-height: var(--pet-height);
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 #5a452433);
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-pet--cat {
+  top: 0;
+  left: 4%;
+  animation: home-cat-roam 15s linear infinite;
+}
+
+.home-pet--dog {
+  --walk-end: calc(100% - 3.5rem - var(--pet-width));
+
+  bottom: 0;
+  right: 5%;
+  align-items: start;
+  animation: home-dog-roam 12s linear infinite;
+}
+
+.home-stage[data-pets-paused="true"] :is(.home-pet, .home-pet-step),
+.home-pet:is(:hover, :focus-visible),
+.home-pet:is(:hover, :focus-visible) .home-pet-step {
+  animation-play-state: paused;
+}
+
+.home-pet-motion {
+  position: absolute;
+  bottom: 0;
+  left: .35rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--green);
+}
+
+/* Glass circle so the control reads as a button, not a stray glyph. */
+.home-pet-motion {
+  border: 2px solid #ffffffd9;
+  background: linear-gradient(145deg, #ffffff77, #cbd6ba70 65%, #fafff592);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -3px 7px #677f4930,
+    0 4px 10px #36512b24;
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+.home-pet-motion:hover {
+  background: #faffee;
+  border-color: #7c9c6b;
+}
+
+.home-pet-motion::before {
+  content: "";
+  width: .3rem;
+  height: .8rem;
+  border-inline: .2rem solid currentColor;
+}
+
+.home-pet-motion[aria-pressed="true"]::before {
+  width: 0;
+  height: 0;
+  margin-left: .15rem;
+  border-block: .4rem solid transparent;
+  border-inline: .62rem solid currentColor;
+  border-inline-end: 0;
+}
+
+@keyframes home-cat-roam {
+  0%, 100% { left: 4%; transform: scaleX(1); }
+  48% { left: calc(96% - var(--pet-width)); transform: scaleX(1); }
+  49%, 53% { left: calc(96% - var(--pet-width)); transform: scaleX(-1); }
+  99% { left: 4%; transform: scaleX(-1); }
+}
+
+@keyframes home-dog-roam {
+  0%, 100% { right: 5%; transform: scaleX(1); }
+  46% { right: var(--walk-end); transform: scaleX(1); }
+  47%, 51% { right: var(--walk-end); transform: scaleX(-1); }
+  99% { right: 5%; transform: scaleX(-1); }
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3.25rem;
+  padding: .5rem 1.6rem;
+  border-radius: 1.15rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-button--primary {
+  border: 1px solid #234e2d;
+  background: linear-gradient(#3c7548, #2c6339);
+  color: #fffcee;
+  box-shadow: inset 0 1px #fff5;
+}
+
+.home-button--primary:hover {
+  background: #23532e;
+}
+
+.home-button--glass {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Glass surface, same recipe as the dictionary's search bar and letter keys. */
+.home-button--glass,
+.home-card {
+  border: 2px solid #ffffffd9;
+  background: linear-gradient(145deg, #ffffff77, #cbd6ba70 65%, #fafff592);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -3px 7px #677f4930,
+    0 9px 19px #36512b24;
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+.home-soon {
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  background: #ebf2dd;
+  color: var(--green);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* Sections and cards */
+
+.home-section h2 {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  color: #143a23;
+  font: 700 clamp(1.6rem, 4vw, 2.75rem)/1.1 var(--pixel);
+  text-transform: uppercase;
+}
+
+.home-cards {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-steps {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.home-team {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 20rem));
+  justify-content: center;
+}
+
+.home-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 1.5rem;
+}
+
+.home-card h3 {
+  margin: 0;
+  font: 700 clamp(1.2rem, 2.5vw, 1.5rem)/1.2 var(--pixel);
+}
+
+.home-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.home-card a {
+  font-weight: 700;
+}
+
+.home-step-number {
+  display: grid;
+  place-content: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: .9rem;
+  background: var(--green);
+  color: #fffcee;
+  box-shadow: inset 0 1px #fff6, 0 3px 0 #26442c45;
+  font: 700 1.6rem/1 var(--pixel);
+}
+
+.home-headshot {
+  display: grid;
+  place-content: center;
+  width: 8rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 4px solid var(--line);
+  border-radius: .5rem;
+  background: #ecf1df;
+  box-shadow: 4px 4px 0 #26442c45;
+}
+
+.home-headshot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-headshot .home-headshot-sprite {
+  width: 5rem;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.home-placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+@keyframes home-pet-step {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-pet,
+  .home-pet-step {
+    animation: none;
+  }
+
+  .home-pet-motion {
+    display: none;
+  }
+}
