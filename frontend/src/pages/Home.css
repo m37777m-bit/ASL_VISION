@@ -74,6 +74,11 @@
   text-wrap: balance;
 }
 
+/* Second hero paragraph sits closer to the first. */
+.home-tagline + .home-tagline {
+  margin-top: 1rem;
+}
+
 .home-actions {
   display: flex;
   flex-wrap: wrap;
@@ -277,6 +282,7 @@
   list-style: none;
 }
 
+.home-audiences,
 .home-steps {
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }

@@ -12,6 +12,23 @@ const team = [
   { name: "[Teammate name]", photo: null, linkedin: "", why: "[Why I'm building this]", sprite: dogSprite },
 ];
 
+const audiences = [
+  {
+    title: "Learners",
+    text: "Study ASL at your own pace and track your progress.",
+  },
+  {
+    title: "Students",
+    text: "Join your class, complete assignments, and get feedback.",
+    soon: true,
+  },
+  {
+    title: "Instructors",
+    text: "Assign signs, review practice, and see class progress.",
+    soon: true,
+  },
+];
+
 const steps = [
   {
     title: "Make an account",
@@ -72,6 +89,10 @@ export default function Home() {
           Learn American Sign Language at your own pace: look up signs,
           watch demonstrations, and practice outside the classroom.
         </p>
+        <p className="home-tagline">
+          Whether you're learning ASL on your own, taking a class, or teaching
+          one, ASL Vision helps you practice between lessons.
+        </p>
         <div className="home-stage" data-pets-paused={petsPaused}>
           <div className="home-actions">
             <Link className="home-button home-button--primary" to="/dictionary">
@@ -93,6 +114,19 @@ export default function Home() {
           />
         </div>
       </header>
+
+      <section className="home-section" aria-labelledby="audience-heading">
+        <h2 id="audience-heading">Who it's for</h2>
+        <ul className="home-cards home-audiences">
+          {audiences.map((audience) => (
+            <li key={audience.title} className="home-card">
+              <h3>{audience.title}</h3>
+              <p>{audience.text}</p>
+              {audience.soon && <ComingSoon />}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="home-section" aria-labelledby="how-heading">
         <h2 id="how-heading">How to use</h2>
